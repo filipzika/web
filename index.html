@@ -1325,9 +1325,11 @@
       flex-shrink: 0;
     }
   </style>
+  <link rel="stylesheet" href="assets/site.css" />
   <script src="assets/consent.js" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#obsah">Přeskočit na obsah</a>
 
 
 <svg style="position:absolute;width:0;height:0;pointer-events:none;">
@@ -1387,7 +1389,7 @@
     <path d="M405.086 164.722L124.215 444.238C122.176 446.267 120.547 447.896 118.111 449.355C94.2552 465.06 64.3512 457.288 49.8398 437.774C40.9729 425.851 31.5419 401.829 47.8047 379.012C49.7667 376.416 51.524 374.228 53.6699 372.389L405.086 20.9727V164.722ZM88.2852 384.138C75.2045 384.138 64.6006 394.742 64.6006 407.822C64.6006 420.903 75.2044 431.507 88.2852 431.507C101.366 431.507 111.97 420.903 111.97 407.822C111.97 394.742 101.366 384.138 88.2852 384.138Z" fill="#fefdf9"/>
   </svg>
   <button class="navbar-mobile-hamburger" onclick="openMobileMenu()" aria-label="Menu">
-    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="6" height="6" rx="1" stroke="#fefdf9" stroke-width="1.5"/><rect x="4" y="14" width="6" height="6" rx="1" stroke="#fefdf9" stroke-width="1.5"/><rect x="14" y="14" width="6" height="6" rx="1" stroke="#fefdf9" stroke-width="1.5"/><line x1="17" y1="4" x2="17" y2="10" stroke="#fefdf9" stroke-width="1.5" stroke-linecap="round"/><line x1="14" y1="7" x2="20" y2="7" stroke="#fefdf9" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7" stroke="#fefdf9" stroke-width="1.75" stroke-linecap="round"/><line x1="4" y1="12" x2="20" y2="12" stroke="#fefdf9" stroke-width="1.75" stroke-linecap="round"/><line x1="4" y1="17" x2="20" y2="17" stroke="#fefdf9" stroke-width="1.75" stroke-linecap="round"/></svg>
   </button>
 </div>
 
@@ -1445,6 +1447,7 @@
   </svg>
 </button>
 
+<main id="obsah">
 <div class="page-sections">
 
   
@@ -1565,7 +1568,7 @@
                 <label class="fl phone-label" for="phone">Telefonní číslo</label>
                 <div class="phone-inner">
                   <input type="text" class="phone-prefix-input" name="phone_prefix" id="phone_prefix" autocomplete="tel-country-code" value="+420" placeholder="+420" />
-                  <input type="tel" class="fi" name="phone" id="phone" autocomplete="tel-national" placeholder="Zadejte tel. číslo" style="flex:1;" />
+                  <input type="tel" class="fi" name="phone" id="phone" autocomplete="tel-national" placeholder="777 123 456" style="flex:1;" />
                 </div>
               </div>
             </div>
@@ -1589,9 +1592,10 @@
     </div>
   </div>
 
+</div>
+</main>
 
-  
-  <footer>
+<footer>
     <div class="footer-top">
       <div class="footer-left">
         <div class="footer-logo-nav">
@@ -1653,19 +1657,17 @@
       </div>
       <div class="footer-legal">
         <div class="legal-links">
-          <a href="privacy-policy.html">Privacy policy</a><span>|</span>
-          <a href="cookies.html">Cookies preferences</a><span>|</span>
+          <a href="privacy-policy.html">Ochrana soukromí</a><span>|</span>
+          <a href="cookies.html">Cookies</a><span>|</span>
           <a href="gdpr.html">GDPR</a><span>|</span>
-          <a href="accessibility.html">Accessibility statement</a>
+          <a href="accessibility.html">Přístupnost</a>
         </div>
         <div class="copyright">
-          <span id="copyrightYear">2026</span><span>•</span><span id="copyrightName">ForestBit Electronics s.r.o.</span><span>•</span><span>All rights reserved</span>
+          <span id="copyrightYear">2026</span><span>•</span><span id="copyrightName">ForestBit Electronics s.r.o.</span><span>•</span><span>Všechna práva vyhrazena</span>
         </div>
       </div>
     </div>
   </footer>
-
-</div>
 
 <script>
   function scroll2(id) {
@@ -1896,22 +1898,7 @@
     const btn = form.querySelector('.submit-btn');
     const origText = btn.textContent;
 
-    // Validace povinných polí
-    const name = form.querySelector('[name="full_name"]').value.trim();
-    const email = form.querySelector('[name="email"]').value.trim();
-    const message = form.querySelector('[name="message"]').value.trim();
-    if (!name || !email || !message) {
-      showFormMsg(form, 'Vyplňte prosím všechna povinná pole (jméno, email, popis projektu).', 'error');
-      return false;
-    }
-
-    // Validace telefonního čísla
-    const phoneInput = form.querySelector('[name="phone"]');
-    const phoneVal = phoneInput ? phoneInput.value.trim().replace(/\s/g, '') : '';
-    if (phoneVal && !/^\d{6,15}$/.test(phoneVal)) {
-      showFormMsg(form, 'Zadejte platné telefonní číslo (pouze číslice, bez předvolby).', 'error');
-      return false;
-    }
+    if (window.validateContactForm && !validateContactForm(form)) return false;
 
     btn.disabled = true;
     btn.textContent = 'Odesílání...';
@@ -1974,5 +1961,4 @@
   }
 </script>
 <script src="assets/cms-data.js"></script>
-
-
+<script src="assets/site.js" defer></script>

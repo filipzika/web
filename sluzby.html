@@ -760,9 +760,11 @@
       .faq-answer { font-size: 12px; }
     }
   </style>
+  <link rel="stylesheet" href="assets/site.css" />
   <script src="assets/consent.js" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#obsah">Přeskočit na obsah</a>
 
 <!-- SVG Glass Filter -->
 <svg style="position:absolute;width:0;height:0;pointer-events:none;">
@@ -824,7 +826,7 @@
     </svg>
   </a>
   <button class="navbar-mobile-hamburger" onclick="openMobileMenu()" aria-label="Menu">
-    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="6" height="6" rx="1" stroke="#fefdf9" stroke-width="1.5"/><rect x="4" y="14" width="6" height="6" rx="1" stroke="#fefdf9" stroke-width="1.5"/><rect x="14" y="14" width="6" height="6" rx="1" stroke="#fefdf9" stroke-width="1.5"/><line x1="17" y1="4" x2="17" y2="10" stroke="#fefdf9" stroke-width="1.5" stroke-linecap="round"/><line x1="14" y1="7" x2="20" y2="7" stroke="#fefdf9" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7" stroke="#fefdf9" stroke-width="1.75" stroke-linecap="round"/><line x1="4" y1="12" x2="20" y2="12" stroke="#fefdf9" stroke-width="1.75" stroke-linecap="round"/><line x1="4" y1="17" x2="20" y2="17" stroke="#fefdf9" stroke-width="1.75" stroke-linecap="round"/></svg>
   </button>
 </nav>
 
@@ -878,7 +880,7 @@
   <svg viewBox="0 0 48 48" fill="none"><path d="M24 36V12M24 12L14 22M24 12L34 22" stroke="#141414" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </button>
 
-<main>
+<main id="obsah">
 <!-- HERO -->
 <section class="hero">
   <img class="hero-bg" fetchpriority="high" src="assets/hero-sluzby.webp" alt="" />
@@ -1057,7 +1059,7 @@
               <label class="fl phone-label" for="phone">Telefonní číslo</label>
               <div class="phone-inner">
                 <input type="text" class="phone-prefix-input" name="phone_prefix" id="phone_prefix" autocomplete="tel-country-code" value="+420" placeholder="+420" />
-                <input type="tel" class="fi" name="phone" id="phone" autocomplete="tel-national" placeholder="Zadejte tel. číslo" style="flex:1;" />
+                <input type="tel" class="fi" name="phone" id="phone" autocomplete="tel-national" placeholder="777 123 456" style="flex:1;" />
               </div>
             </div>
           </div>
@@ -1133,12 +1135,12 @@
       </div>
       <div class="footer-legal">
         <div class="legal-links">
-          <a href="privacy-policy.html">Privacy policy</a><span>|</span>
-          <a href="cookies.html">Cookies preferences</a><span>|</span>
+          <a href="privacy-policy.html">Ochrana soukromí</a><span>|</span>
+          <a href="cookies.html">Cookies</a><span>|</span>
           <a href="gdpr.html">GDPR</a><span>|</span>
-          <a href="accessibility.html">Accessibility statement</a>
+          <a href="accessibility.html">Přístupnost</a>
         </div>
-        <div class="copyright"><span id="copyrightYear">2026</span><span>•</span><span id="copyrightName">ForestBit Electronics s.r.o.</span><span>•</span><span>All rights reserved</span></div>
+        <div class="copyright"><span id="copyrightYear">2026</span><span>•</span><span id="copyrightName">ForestBit Electronics s.r.o.</span><span>•</span><span>Všechna práva vyhrazena</span></div>
       </div>
     </div>
   </footer>
@@ -1287,13 +1289,8 @@
     const form = document.getElementById('contactForm');
     const btn = form.querySelector('.submit-btn');
     const origText = btn.textContent;
-    const name = form.querySelector('[name="full_name"]').value.trim();
-    const email = form.querySelector('[name="email"]').value.trim();
-    const message = form.querySelector('[name="message"]').value.trim();
-    if (!name || !email || !message) { showFormMsg(form, 'Vyplňte prosím všechna povinná pole (jméno, email, popis projektu).', 'error'); return false; }
-    var phoneInput = form.querySelector('[name="phone"]');
-    var phoneVal = phoneInput ? phoneInput.value.trim().replace(/\s/g, '') : '';
-    if (phoneVal && !/^\d{6,15}$/.test(phoneVal)) { showFormMsg(form, 'Zadejte platné telefonní číslo (pouze číslice, bez předvolby).', 'error'); return false; }
+    if (window.validateContactForm && !validateContactForm(form)) return false;
+
     btn.disabled = true;
     btn.textContent = 'Odesílání...';
     emailjs.sendForm('service_8vwiv8m', 'template_71av8jr', form)
@@ -1334,4 +1331,4 @@
   }
 </script>
 <script src="assets/cms-data.js"></script>
-
+<script src="assets/site.js" defer></script>
